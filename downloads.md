@@ -4,10 +4,6 @@
 
 *No stable releases yet*
 
-### Additional required toolboxes
-
-This project also requires the BioformatsImage toolbox. Please download the latest version [here](https://biof-git.colorado.edu/core-code/bioformats-image-toolbox/wikis/home).
-
 ## Installation instructions
 
 ### New installations
@@ -19,9 +15,24 @@ If you have a previous version of the toolbox, please see instructions on [updat
    If it does not, manually open MATLAB, then navigate to the folder with the downloaded toolbox. Open the file by double clicking in the **Current Folder** panel.
 3. Click "Install".
 4. Verify that the toolbox was installed by clicking on **Add-Ons** > **Manage Add-Ons** and checking that the toolbox is available in the list.
-5. Repeat this process for additional toolboxes as required.
 
-### Updating the toolbox
+### Additional required toolboxes
+
+This project requires the following toolboxes:
+
+1. BioformatsImage toolbox: [Download latest version](https://biof-git.colorado.edu/core-code/bioformats-image-toolbox/wikis/home).
+2. Parallel Computing Toolbox*
+3. Computer Vision System Toolbox*
+4. Curve Fitting Toolbox*
+
+*These toolboxes can be installed using the MATLAB Add-On Manager (these instructions are for R2017b):
+1. Start MATLAB, then in the **Home** tab, click on **Add-Ons** < **Add-On Manager**
+2. Check if these toolboxes are already installed by looking for them in Add-On Manager window
+3. If these toolboxes are missing, click on **Get Add-Ons** (above the search bar)
+4. In the **Add-On Explorer** window, search for the toolbox name, then click on the **Install** button. You may need to sign in to your MATLAB account.
+5. Follow the on-screen prompts to complete the installation.
+
+### Uninstalling the toolbox
 
 If you have a previous version of the toolbox, it is recommended that you uninstall the old versions first.
 
