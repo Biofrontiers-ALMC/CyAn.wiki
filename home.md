@@ -2,8 +2,6 @@
 
 This project consists of a collection of tools for segmenting and tracking cyanobacteria cells.
 
-
-
 ## Documentation
 
 * [User Guide](user-guide/getting-started)
