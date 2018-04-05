@@ -59,12 +59,12 @@ To stop producing output movies:
 | ``InputMaskDir``     | ``char``    | If this property is blank (``''``), the program will prompt you to select the folder containing the cell masks. You can also specify the path to the directory. Note: this property is only used if ``UseMasks = true``. |
 | ``ChannelToSegment`` | ``char`` or ``numeric`` | Specifies the channel containing cells to segment. The channel can be specified either by position (e.g. ``1``) or by name (e.g. ``BF offset``) |
 | ``SegMode``          | ``char``    | Specifies the cell segmentation algorithm to use. Current choices are: ``brightfield``, ``fluorescence``, or ``experimental``. See [Cell Segmentation Algorithms](/user-guide/cell-segmentation-algorithms). |
-| ``ThresholdLevel`` | ``numeric`` | Specifies the sensitivity for the cell segmentation algorithm. See [cell segmentation](\user-guide\cell-segmentation-algorithms). |
-| ``MaxCellMinDepth`` |``numeric``|Sets the minimum cell depth for the segmentation modes which use the watershed algorithm to distinguish cell clumps (currently ``brightfield`` and ``fluorescence``). See [cell segmentation](\user-guide\cell-segmentation-algorithms).|
+| ``ThresholdLevel`` | ``numeric`` | Specifies the sensitivity for the cell segmentation algorithm. See [Cell Segmentation Algorithms](/user-guide/cell-segmentation-algorithms). |
+| ``MaxCellMinDepth`` |``numeric``|Sets the minimum cell depth for the segmentation modes which use the watershed algorithm to distinguish cell clumps (currently ``brightfield`` and ``fluorescence``). See [Cell Segmentation Algorithms](/user-guide/cell-segmentation-algorithms).|
 | ``CellAreaLim`` |``[1x2] numeric``|Specify the ``[min max]`` cell area (in pixels).|
 | ``SpotChannel`` |``char`` or ``numeric``|Specifies the channel containing spots to segment (if available). The channel can be specified either by position (e.g. ``2``) or by name (e.g. ``GFP``). If this property is left blank (``''``), then spot detection will not be carried out.|
-| ``SpotSegMode`` |``char``|Specifies the spot segmentation algorithm. Current choices are ``localmax``,``diffgaussian`` and``DoG``. ``DoG`` and ``diffgaussian`` are the same. See [spot detection](\user-guide\spot-detection-algorithms).|
-| ``SpotThreshold`` |``numeric``|Specifies the sensitivity for spot detection. See [spot detection](\user-guide\spot-detection-algorithms).|
+| ``SpotSegMode`` |``char``|Specifies the spot segmentation algorithm. Current choices are ``localmax``,``diffgaussian`` and``DoG``. ``DoG`` and ``diffgaussian`` are the same. See [Spot Detection Algorithms](\user-guide\spot-detection-algorithms).|
+| ``SpotThreshold`` |``numeric``|Specifies the sensitivity for spot detection. See [Spot Detection Algorithms](\user-guide\spot-detection-algorithms).|
 | ``SpotBgSubtract`` |``logical``|Specifies whether the spot background should be subtracted (only for ``localmax`` algorithm).|
 | ``LinkedBy`` |``char``|Specifies the property used to link cells.|
 | ``LinkCalculation`` |``char``|Specifies the calculation algorithm to calculate the linking score.|
