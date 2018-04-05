@@ -1,4 +1,5 @@
-h1. Cell segmentation algorithms
+Cell segmentation algorithms
+====
 
 [[_TOC_]]
 
@@ -157,10 +158,8 @@ The capsule algorithm is:
     end
 
 ```
-
-    
     
 ## References
 
-1: http://www.sciencedirect.com/science/article/pii/S0022103113000668
+[1]: http://www.sciencedirect.com/science/article/pii/S0022103113000668
 

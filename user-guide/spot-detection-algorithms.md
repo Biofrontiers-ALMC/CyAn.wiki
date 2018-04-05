@@ -1,4 +1,4 @@
-h1. Spot detection algorithms
+# Spot detection algorithms
 
 [[_TOC_]]
 
@@ -23,7 +23,7 @@ CT.SpotSegMode = 'localmax';
     b. Local maxima are pixels where have the same intensity as the dilated image.
 4. The local maxima are refined by SNR:
     a. The mean intensity in each cell is computed.
-    b. Spots have to be ``SpotThreshold`` x mean intensity to be considered valid.
+    b. Spots have to be ``SpotThreshold`` * mean intensity to be considered valid.
 
 ## Difference of Gaussians
 
@@ -41,14 +41,13 @@ CT.SpotSegMode = 'DoG';
   a. Image g1: ``sigma1 = (1 / (1 + sqrt(2))) * <particle diameter>``
   b. Image g2: ``sqrt(2) * sigma1``
   Note: The particle diameter is set to 3.
-2. The DoG image is calculated as `imcomplement(g2 - g1).
+2. The DoG image is calculated as ``imcomplement(g2 - g1)``.
 3. A threshold level is then calculated from the DoG image intensity histogram by fitting to a Gaussian. The spot threshold level is then ``B + SpotThreshold * C`` where ``B`` is the offset of the Gaussian, and ``C`` is the FWHM.
 4. A distance-transform is computed from the inverted spot mask. 
 5. Watershed to separate spots.
-
   
 ## References
-1: https://imagej.net/TrackMate_Algorithms#Spot_features_generated_by_the_spot_detectors
+[1]: https://imagej.net/TrackMate_Algorithms#Spot_features_generated_by_the_spot_detectors
 
 
 
