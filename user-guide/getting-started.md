@@ -63,7 +63,7 @@ To stop producing output movies:
 | ``MaxCellMinDepth`` |``numeric``|Sets the minimum cell depth for the segmentation modes which use the watershed algorithm to distinguish cell clumps (currently ``brightfield`` and ``fluorescence``). See [Cell Segmentation Algorithms](/user-guide/cell-segmentation-algorithms).|
 | ``CellAreaLim`` |``[1x2] numeric``|Specify the ``[min max]`` cell area (in pixels).|
 | ``SpotChannel`` |``char`` or ``numeric``|Specifies the channel containing spots to segment (if available). The channel can be specified either by position (e.g. ``2``) or by name (e.g. ``GFP``). If this property is left blank (``''``), then spot detection will not be carried out.|
-| ``SpotSegMode`` |``char``|Specifies the spot segmentation algorithm. Current choices are ``localmax``,``diffgaussian`` and``DoG``. ``DoG`` and ``diffgaussian`` are the same. See [Spot Detection Algorithms](/user-guide/pot-detection-algorithms).|
+| ``SpotSegMode`` |``char``|Specifies the spot segmentation algorithm. Current choices are ``localmax``,``diffgaussian`` and``DoG``. ``DoG`` and ``diffgaussian`` are the same. See [Spot Detection Algorithms](/user-guide/spot-detection-algorithms).|
 | ``SpotThreshold`` |``numeric``|Specifies the sensitivity for spot detection. See [Spot Detection Algorithms](/user-guide/spot-detection-algorithms).|
 | ``SpotBgSubtract`` |``logical``|Specifies whether the spot background should be subtracted (only for ``localmax`` algorithm).|
 | ``LinkedBy`` |``char``|Specifies the property used to link cells.|
