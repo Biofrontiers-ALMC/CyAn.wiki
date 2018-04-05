@@ -58,7 +58,7 @@ To stop producing output movies:
 | ``UseMasks``         | ``logical`` | If ``false``, the algorithm will segment the cells. Set to ``true`` if you want to code to use existing masks (must be multi-page TIFF files). The mask files must be named using the following pattern: ``<filename>_<seriesNum>_masks.tif``. |
 | ``InputMaskDir``     | ``char``    | If this property is blank (``''``), the program will prompt you to select the folder containing the cell masks. You can also specify the path to the directory. Note: this property is only used if ``UseMasks = true``. |
 | ``ChannelToSegment`` | ``char`` or ``numeric`` | Specifies the channel containing cells to segment. The channel can be specified either by position (e.g. ``1``) or by name (e.g. ``BF offset``) |
-| ``SegMode``          | ``char``    | Specifies the cell segmentation algorithm to use. Current choices are: ``brightfield``, ``fluorescence``, or ``experimental``. See [cell segmentation](\user-guide\cell-segmentation-algorithms). |
+| ``SegMode``          | ``char``    | Specifies the cell segmentation algorithm to use. Current choices are: ``brightfield``, ``fluorescence``, or ``experimental``. See [cell segmentation algorithms](\user-guide\cell-segmentation-algorithms). |
 | ``ThresholdLevel`` | ``numeric`` | Specifies the sensitivity for the cell segmentation algorithm. See [cell segmentation](\user-guide\cell-segmentation-algorithms). |
 | ``MaxCellMinDepth`` |``numeric``|Sets the minimum cell depth for the segmentation modes which use the watershed algorithm to distinguish cell clumps (currently ``brightfield`` and ``fluorescence``). See [cell segmentation](\user-guide\cell-segmentation-algorithms).|
 | ``CellAreaLim`` |``[1x2] numeric``|Specify the ``[min max]`` cell area (in pixels).|
