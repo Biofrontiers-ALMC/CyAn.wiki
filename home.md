@@ -1,34 +1,11 @@
 # Cyanobacteria Toolbox 
 
-This project consists of a collection of tools for segmenting and 
-tracking cyanobacteria cells. 
+Welcome to **CyTo**, a MATLAB toolbox for segmenting and tracking cyanobacteria cells. This wiki contains documentation for both users and developers working with the toolbox.
 
 ## Documentation 
 
 + [User Guide](user-guide/getting-started) 
-
-## Download and Installation 
-
-All released toolbox versions are available via [Google 
-Drive](https://drive.google.com/drive/u/0/folders/1u6vJAxjkEGIhjn-iDMLWqo0iL23ihGDy). 
-
-To install, open the toolbox file (.mltbx) in MATLAB and click 
-**Install**. 
-
-To check if the toolbox is installed correctly, open the Add-On Manager: 
-In the **Home** tab, select **Add-Ons** > **Manage Add-Ons**. The 
-toolbox should be listed. 
-
-### Dependencies 
-
-The following core toolboxes are also required: 
-
-1. Bioformats Image Toolbox 
-[[Wiki]](https://biof-git.colorado.edu/core-code/bioformats-image-toolbox/wikis/home) [[Download via Google 
-Drive]](https://drive.google.com/drive/u/0/folders/1UBVHdI_D0a51usAEsIbnlYCVCV7KimTX) 
-2. Linear Assignment Toolbox 
-[[Wiki]](https://biof-git.colorado.edu/core-code/lap-cell-tracker/wikis/home) [[Download via Google 
-Drive]](https://drive.google.com/drive/u/0/folders/1rRhFjL__6of-2AQ6GeJMWG25HjyFd3lW) 
++ [Developer Guide](dev-guide/developer-documentation) 
 
 ## Issues and bugs 
 
