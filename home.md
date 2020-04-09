@@ -1,25 +1,31 @@
 # Cyanobacteria Toolbox 
 
-Welcome to **CyTo**, a MATLAB toolbox for segmenting and tracking cyanobacteria cells. This wiki contains documentation for both users and developers working with the toolbox.
+Welcome to **CyTo**, a MATLAB toolbox for segmenting and tracking cyanobacteria
+cells.
 
 ## Documentation 
 
-+ [User Guide](user-guide/getting-started) 
-+ [Developer Guide](dev-guide/developer-documentation) 
++ [Getting started](user-guide/getting-started) - *Installation and basic usage*
++ [Contents](user-guide/contents) - *Complete list of user documentation*
++ [Index](user-guide/index) - *List of all classes, methods, and properties*
 
-## Issues and bugs 
+## Bug reports and Feature requests
 
-Please report issues and bugs using our project management software at 
-[imagepm.colorado.edu](https://imagepm.colorado.edu/projects/cyanobacteria-toolbox/issues). 
+If you encounter any issues or have ideas for new features, please post on the [Issues
+Board](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox/issues)
+or send an email to biof-imaging@colorado.edu.
 
-* To request a new feature or to report a bug: Click on **New Issues** 
-on the top right. Please describe the issue with as much detail as 
-possible. * To follow up on an existing issue, click on the subject 
-link. You can reply to a message by clicking on **Edit** and filling in 
-the Notes box. 
+For bug reports, please provide enough details to reproduce the error, including
+details of external files used. If possible, please include a minimal example
+that produces the error and post that. Please also include the full error message at
+the end of the report.
 
-## Major changes 
+## Contributer Guide
 
-+ For a full list of changes, see the 
-[changelog](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox/blob/master/CHANGELOG.md)* 
+If you are interested in contributing to the toolbox, this section is for you.
 
+* [Developer's Guide](dev-guide)
+
+## License and acknowledging the project
+
+We would appreciate an acknowledgement in your publications or presentations. 

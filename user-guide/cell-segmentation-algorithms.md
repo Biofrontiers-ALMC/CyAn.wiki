@@ -163,3 +163,4 @@ The capsule algorithm is:
 
 [1]: http://www.sciencedirect.com/science/article/pii/S0022103113000668
 
+[Back to user documentation](contents)

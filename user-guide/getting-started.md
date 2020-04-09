@@ -6,16 +6,48 @@ This document contains instructions for using the CyTo toolbox.
 
 ## Installation
 
-1. Download the following toolboxes:
-    * [CyTo](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox/-/releases) - latest version
-    * [Linear Assignment Tracking Toolbox](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker) - Version 2.0.0 or later
-    * [BioformatsImage Toolbox](https://biof-git.colorado.edu/biofrontiers-imaging/bioformats-image-toolbox)
+1. Download the latest version of the toolbox from the [Releases
+   page](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox/-/releases)
+      - latest version
 
-2. To install, open the toolbox file (.mltbx) in MATLAB and click **Install**. 
+2. Download the following dependencies:
+    * [Linear Assignment Tracking
+      Toolbox](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker):
+      *Version 2.0.0 or later*
+    * [BioformatsImage
+      Toolbox](https://biof-git.colorado.edu/biofrontiers-imaging/bioformats-image-toolbox):
+      *Version 1.1.0 or later*
 
-   To check if the toolbox is installed correctly, open the Add-On Manager: In the **Home** tab, select **Add-Ons** > **Manage Add-Ons**. The toolbox should be listed. 
+3. Install the toolboxes by opening the toolbox files (.mltbx) and selecting
+   **Install**. 
 
-## Getting Started
+   If MATLAB does not start automatically:
+   1. Launch MATLAB
+   2. In MATLAB, navigate to the folder where the downloaded toolbox is saved
+   3. Open the toolbox by double-clicking the file in the **Current Folder**
+      panel
+
+### Checking if toolbox is installed
+
+To check if the toolbox is installed correctly, open the Add-On Manager: In the
+**Home** tab, select **Add-Ons** > **Manage Add-Ons**. The toolbox should be
+listed. 
+
+### Uninstalling
+
+To uninstall the toolbox:
+
+1. Open the Add-Ons manager by clicking on **Add-Ons** > **Manage Add-Ons** in the Home tab
+2. Find the toolbox, then click **Uninstall**
+
+If you encounter a message saying the some files remain after uninstalling, remove the remaining files by:
+
+1. Closing MATLAB
+2. Navigate to the Add-Ons directory and delete the folder containing the remaining files. The folder should be named after the toolbox.
+
+The default location of the Add-Ons directory is listed [here](https://www.mathworks.com/help/matlab/matlab_env/get-add-ons.html;jsessionid=ce68012b9fbd9b49614914fc79b2#buy5hl8-1). Alternatively, you can look up the location by clicking on **Preferences**  in the home tab, and then selecting **MATLAB** > **Add-Ons**.
+
+## Basic usage
 
 This toolbox defines two main classes:
   * CyTracker - This is the main class used to process movies
@@ -30,7 +62,8 @@ graph LR
 
 ## Processing movies
 
-To start tracking cells, create a ``CyTracker`` object by assigning it to a variable:
+To start tracking cells, create a ``CyTracker`` object by assigning it to a
+variable:
 
 ```matlab
 CT = CyTracker;
@@ -56,7 +89,9 @@ CT =
 
 
 
-To change the value of a particular setting, simply assign a new value to the object property. For example, to change the ``FrameRange`` to process only frames 1 through 10:
+To change the value of a particular setting, simply assign a new value to the
+object property. For example, to change the ``FrameRange`` to process only
+frames 1 through 10:
 
 ```matlab
 >> CT.FrameRange = 1:10;
@@ -70,69 +105,24 @@ To stop producing output movies:
 
 
 
-#### List of settings
 
-| Property             | Type        | Description                                                  |
-| -------------------- | ----------- | ------------------------------------------------------------ |
-| ``FrameRange``       | ``numeric`` | List of frames to process. Set to infinity (``Inf``) to process all frames. |
-| ``SeriesRange``      | ``numeric`` | List of series to process. Set to infinity (``Inf``) to process all series in the movie. |
-| ``OutputMovie``      | ``logical`` | If ``true``, movies showing the segmentation and tracking will be saved. Set to ``false`` otherwise. |
-| ``UseMasks``         | ``logical`` | If ``false``, the algorithm will segment the cells. Set to ``true`` if you want to code to use existing masks (must be multi-page TIFF files). The mask files must be named using the following pattern: ``<filename>_<seriesNum>_masks.tif``. |
-| ``InputMaskDir``     | ``char``    | If this property is blank (``''``), the program will prompt you to select the folder containing the cell masks. You can also specify the path to the directory. Note: this property is only used if ``UseMasks = true``. |
-| ``ChannelToSegment`` | ``char`` or ``numeric`` | Specifies the channel containing cells to segment. The channel can be specified either by position (e.g. ``1``) or by name (e.g. ``BF offset``) |
-| ``SegMode``          | ``char``    | Specifies the cell segmentation algorithm to use. Current choices are: ``brightfield``, ``fluorescence``, or ``experimental``. See [Cell Segmentation Algorithms](/user-guide/cell-segmentation-algorithms). |
-| ``ThresholdLevel`` | ``numeric`` | Specifies the sensitivity for the cell segmentation algorithm. See [Cell Segmentation Algorithms](/user-guide/cell-segmentation-algorithms). |
-| ``MaxCellMinDepth`` |``numeric``|Sets the minimum cell depth for the segmentation modes which use the watershed algorithm to distinguish cell clumps (currently ``brightfield`` and ``fluorescence``). See [Cell Segmentation Algorithms](/user-guide/cell-segmentation-algorithms).|
-| ``CellAreaLim`` |``[1x2] numeric``|Specify the ``[min max]`` cell area (in pixels).|
-| ``SpotChannel`` |``char`` or ``numeric``|Specifies the channel containing spots to segment (if available). The channel can be specified either by position (e.g. ``2``) or by name (e.g. ``GFP``). If this property is left blank (``''``), then spot detection will not be carried out.|
-| ``SpotSegMode`` |``char``|Specifies the spot segmentation algorithm. Current choices are ``localmax``,``diffgaussian`` and``DoG``. ``DoG`` and ``diffgaussian`` are the same. See [Spot Detection Algorithms](/user-guide/spot-detection-algorithms).|
-| ``SpotThreshold`` |``numeric``|Specifies the sensitivity for spot detection. See [Spot Detection Algorithms](/user-guide/spot-detection-algorithms).|
-| ``SpotBgSubtract`` |``logical``|Specifies whether the spot background should be subtracted (only for ``localmax`` algorithm).|
-| ``LinkedBy`` |``char``|Specifies the property used to link cells.|
-| ``LinkCalculation`` |``char``|Specifies the calculation algorithm to calculate the linking score.|
-| ``LinkingScoreRange`` |``[1x 2] numeric``|Specifies the ``[min max]`` score to link cells.|
-| ``MaxTrackAge`` |``numeric``|The number of frames a track can miss before it is stopped.|
-| ``TrackMitosis`` |``logical``|If ``true``, the code will look for mitosis events.|
-| ``MinAgeSinceMitosis`` |``numeric``|The minimum number of frames after a mitosis event before a new mitosis event can occur.|
-| ``MitosisParameter`` |``char``|Specifies the parameter used to determine if mitosis occurred.|
-| ``MitosisCalculation`` |``char``|Specifies the calculation algorithm to calculate the mitosis score.|
-| ``MitosisScoreRange`` |``[1x2] numeric``|Specifies the ``[min max]`` score to be considered a mitosis event.|
-| ``MitosisLinkToFrame`` |``numeric``|Specifies the number of frames to check if a mitosis event occured.|
-| ``LAPSolver`` |``char``|Specifies the algorithm used to solve the linear assignment problem. The current available options are ``munkres`` and ``lapjv``.|
-| ``EnableParallel`` |``logical``|If ``true``, the processing will be run in parallel. Note: The MATLAB Parallel Processing toolbox must be installed.|
-| ``MaxWorkers`` |``numeric``|Specifies the maximum number of workers MATLAB should spawn for the parallel processing. Set to infinite (``Inf``) to use the maximum your computer can handle.|
-
-#### Importing/Exporting settings
-
-The functions ``importOptions`` and ``exportOptions`` can be used to load/save the tracker options. For example, the load an existing settings file:
-
-```matlab
->> importOptions(CT)
-```
-
-will cause a dialog box to pop up, prompting the user to select a file to load.
-
-Similarly, to save the current options (a settings file is saved automatically after processing):
-
-```matlab
->> exportOptions(CT)
-```
-
-will produce a dialog box to select the location to save the file.
 
 ### Processing movies
 
-Once the tracker options have been set, call the function ``process`` on the ``CyTracker`` object.
+Once the tracker options have been set, call the function ``process`` on the
+``CyTracker`` object.
 
 **Examples:**
 
-Calling the function process without any additional arguments will cause a dialog box to pop up, allowing the user to select the file(s) to process:
+Calling the function process without any additional arguments will cause a
+dialog box to pop up, allowing the user to select the file(s) to process:
 
 ```matlab
 >> process(CT)
 ```
 
-Alternatively, supply the filename and output directory path (useful for repeated processing commands):
+Alternatively, supply the filename and output directory path (useful for
+repeated processing commands):
 
 ```matlab
 >> process(CT, 'movie.nd2', 'C:\path\to\output')
@@ -142,7 +132,9 @@ Alternatively, supply the filename and output directory path (useful for repeate
 
 ### Using the online help
 
-You can get additional help by using the ``help`` command: ``help CyTracker.<function name>``. For example, to get more information about the ``process`` command:
+You can get additional help by using the ``help`` command: ``help
+CyTracker.<function name>``. For example, to get more information about the
+``process`` command:
 
 ```matlab
 >> help CyTracker.process
@@ -159,3 +151,6 @@ You can get additional help by using the ``help`` command: ``help CyTracker.<fun
    be written to OUTPUTDIR.
 ```
 
+## Next steps
+
+Browse the [user documentation](contents) to learn what else the toolbox can do.
