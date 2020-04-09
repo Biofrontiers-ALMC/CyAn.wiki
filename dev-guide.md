@@ -77,6 +77,15 @@ help documentation using [MATLAB's help
 formatting](https://www.mathworks.com/help/matlab/matlab_prog/add-help-for-your-program.html).
 This documentation will be used to generate corresponding help documents in the wiki.
 
+### Adding new segmentation code
+
+In general, new segmentation code should only be added to this project if the
+code has been tested and found to be of use in multiple projects. Otherwise, the
+code likely belongs in its own project repository.
+
+When adding new segmentation code, you must document how the algorithm works on
+the [cell segmentation algorithms] page.
+
 ## Maintainer's guide
 
 This section is for maintainer's of the project.
