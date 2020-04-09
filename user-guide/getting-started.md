@@ -6,38 +6,29 @@ This document contains instructions for using the CyTo toolbox.
 
 ## Installation
 
-1. Download the latest version from the [Releases page](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox/-/releases).
+1. Download the following toolboxes:
+    * [CyTo](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox/-/releases) - latest version
+    * [Linear Assignment Tracking Toolbox](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker) - Version 2.0.0 or later
+    * [BioformatsImage Toolbox](https://biof-git.colorado.edu/biofrontiers-imaging/bioformats-image-toolbox)
 
+2. To install, open the toolbox file (.mltbx) in MATLAB and click **Install**. 
 
-
-All released toolbox versions are available via [Google 
-Drive](https://drive.google.com/drive/u/0/folders/1u6vJAxjkEGIhjn-iDMLWqo0iL23ihGDy). 
-
-To install, open the toolbox file (.mltbx) in MATLAB and click 
-**Install**. 
-
-To check if the toolbox is installed correctly, open the Add-On Manager: 
-In the **Home** tab, select **Add-Ons** > **Manage Add-Ons**. The 
-toolbox should be listed. 
-
-### Dependencies 
-
-The following core toolboxes are also required: 
-
-1. Bioformats Image Toolbox 
-[[Wiki]](https://biof-git.colorado.edu/core-code/bioformats-image-toolbox/wikis/home) [[Download via Google 
-Drive]](https://drive.google.com/drive/u/0/folders/1UBVHdI_D0a51usAEsIbnlYCVCV7KimTX) 
-2. Linear Assignment Toolbox 
-[[Wiki]](https://biof-git.colorado.edu/core-code/lap-cell-tracker/wikis/home) [[Download via Google 
-Drive]](https://drive.google.com/drive/u/0/folders/1rRhFjL__6of-2AQ6GeJMWG25HjyFd3lW) 
-
-
+   To check if the toolbox is installed correctly, open the Add-On Manager: In the **Home** tab, select **Add-Ons** > **Manage Add-Ons**. The toolbox should be listed. 
 
 ## Getting Started
 
-The main CyTracker object is at the main engine of this toolbox. This object contains the code that handles the segmentation, data collection, and interfaces with the tracking code. The following sections will describe the steps to get started using this object.
+This toolbox defines two main classes:
+  * CyTracker - This is the main class used to process movies
+  * DataAnalyzer - This is a class that can be used to develop data analysis
 
-### Initializing a tracker object
+This is the general workflow:
+```mermaid
+graph LR
+
+  Movie -- Cytracker --> TrackArray -- DataAnalyzer --> Data!
+```
+
+## Processing movies
 
 To start tracking cells, create a ``CyTracker`` object by assigning it to a variable:
 
