@@ -4,7 +4,11 @@ This document contains instructions for using the CyTo toolbox.
 
 [[_TOC_]]
 
-## Installation 
+## Installation
+
+1. Download the latest version from the [Releases page](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox/-/releases).
+
+
 
 All released toolbox versions are available via [Google 
 Drive](https://drive.google.com/drive/u/0/folders/1u6vJAxjkEGIhjn-iDMLWqo0iL23ihGDy). 
