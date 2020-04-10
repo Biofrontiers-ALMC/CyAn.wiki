@@ -31,22 +31,25 @@ request](https://docs.gitlab.com/ee/user/project/merge_requests/getting_started.
 2. Create a copy of the project by
    [forking](https://docs.gitlab.com/ee/user/project/repository/forking_workflow.html)
    using the Gitlab interface on the project page.
-3. Checkout the development branch
+3. Clone the new repository to your local computer
+   ```git
+   git clone <Copy clone>
+   ```
+4. Checkout the development branch
 
    ```git
    git checkout dev
    ```
-
-4. Switch to a new working branch. You can name it whatever you like.
+5. Switch to a new working branch. You can name it whatever you like.
 
     ```git
     git checkout -b my-new-feature
     ```
 
-3. Add your code.
-4. Write a test showing that the bug was fixed or that the feature works as
+6. Add your code.
+7. Write a test showing that the bug was fixed or that the feature works as
    expected.
-5. Once everything is working as expected, add the files and commit to your
+8. Once everything is working as expected, add the files and commit to your
    local repository.
 
    ```git
@@ -62,12 +65,12 @@ request](https://docs.gitlab.com/ee/user/project/merge_requests/getting_started.
    git add -A
    git commit
    ```
-6. Push your changes to the forked repository
+9. Push your changes to the forked repository
 
    ```git
    git push origin my-new-feature
    ```
-7. Submit a merge request to the `dev` branch. A maintainer will then review the
+10. Submit a merge request to the `dev` branch. A maintainer will then review the
    code and merge it with the main code if accepted.
 
 ## Documenting new features

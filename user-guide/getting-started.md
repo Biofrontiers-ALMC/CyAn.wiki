@@ -87,8 +87,6 @@ CT =
               ... %truncated
 ```
 
-
-
 To change the value of a particular setting, simply assign a new value to the
 object property. For example, to change the ``FrameRange`` to process only
 frames 1 through 10:
@@ -102,10 +100,6 @@ To stop producing output movies:
 ```matlab
 >> CT.OutputMovie = false;
 ```
-
-
-
-
 
 ### Processing movies
 
@@ -127,8 +121,6 @@ repeated processing commands):
 ```matlab
 >> process(CT, 'movie.nd2', 'C:\path\to\output')
 ```
-
-
 
 ### Using the online help
 
