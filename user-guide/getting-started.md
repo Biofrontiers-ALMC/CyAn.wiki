@@ -1,6 +1,6 @@
 # User Guide
 
-This document contains instructions for using the CyTo toolbox.
+This document will get you up and running with the CyAn toolbox.
 
 [[_TOC_]]
 
@@ -27,10 +27,10 @@ This document contains instructions for using the CyTo toolbox.
    3. Open the toolbox by double-clicking the file in the **Current Folder**
       panel
 
-### Checking if toolbox is installed
+### Checking if toolboxes are installed
 
-To check if the toolbox is installed correctly, open the Add-On Manager: In the
-**Home** tab, select **Add-Ons** > **Manage Add-Ons**. The toolbox should be
+To check if the toolboxes were installed correctly, open the Add-On Manager: In the
+**Home** tab, select **Add-Ons** > **Manage Add-Ons**. The toolboxes should be
 listed. 
 
 ### Uninstalling
@@ -38,12 +38,14 @@ listed.
 To uninstall the toolbox:
 
 1. Open the Add-Ons manager by clicking on **Add-Ons** > **Manage Add-Ons** in the Home tab
-2. Find the toolbox, then click **Uninstall**
+2. Find the toolbox, and click on ⋮ (vertical ellipsis) to show more options.
+   Select **open folder** and note the folder location.
+3. Again, click on ⋮ (vertical ellipsis) to show more options and select **uninstall**.
 
-If you encounter a message saying the some files remain after uninstalling, remove the remaining files by:
+(Optional) If you encounter a message saying the some files remain after uninstalling, remove the remaining files by:
 
 1. Closing MATLAB
-2. Navigate to the Add-Ons directory and delete the folder containing the remaining files. The folder should be named after the toolbox.
+2. Navigate to the `Add-Ons/Toolboxes` folder (the parent folder from step 2 above) and delete the folder containing the remaining files. The folder should be named after the toolbox.
 
 The default location of the Add-Ons directory is listed [here](https://www.mathworks.com/help/matlab/matlab_env/get-add-ons.html;jsessionid=ce68012b9fbd9b49614914fc79b2#buy5hl8-1). Alternatively, you can look up the location by clicking on **Preferences**  in the home tab, and then selecting **MATLAB** > **Add-Ons**.
 

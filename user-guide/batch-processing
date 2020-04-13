@@ -1,0 +1,6 @@
+# Batch processing
+
+Use cases:
+* Load different options per file or series
+* Merge processing - how to tell the code to process multiple files together
+

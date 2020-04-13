@@ -1,4 +1,4 @@
-# User Guide for CyTo: Cyanobacteria Toolbox
+# User Guide for the CyAn Toolbox
 
 * [Getting started](getting-started)
 * [Installation](getting-started#installation)

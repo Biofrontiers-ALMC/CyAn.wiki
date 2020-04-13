@@ -1,7 +1,30 @@
-# Cyanobacteria Toolbox 
+# CyAn: A MATLAB toolbox for cyanobacteria image analysis
 
-Welcome to **CyTo**, a MATLAB toolbox for segmenting and tracking cyanobacteria
-cells.
+Welcome to **CyAn**, a MATLAB toolbox for segmenting and tracking cyanobacteria
+cells!
+
+CyAn is designed to be easy to configure and used for batch processing of
+time-lapse images:
+
+```matlab
+%Create a new CyTracker object
+CT = CyTracker;
+
+%Adjust settings
+CT.ChannelToSegment = 'Red';
+
+%Process your files!
+process(CT);
+```
+
+The CyTo toolbox defines two main classes:
+* `CyTracker` - Process, segment, and track cyanobacteria cells in time-laspe
+  images
+* `DataAnalyzer` - Analyze resulting data
+
+The `DataAnalyzer` class is a subclass of `TrackArray` from the [Linear
+Assignment Tracking toolbox](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/wikis/home) and can be used as a
+starting template for writing your own data analysis functions.
 
 ## Documentation 
 
@@ -20,7 +43,7 @@ details of external files used. If possible, please include a minimal example
 that produces the error and post that. Please also include the full error message at
 the end of the report.
 
-## Contributer Guide
+## Contributor Guide
 
 If you are interested in contributing to the toolbox, this section is for you.
 
@@ -28,4 +51,12 @@ If you are interested in contributing to the toolbox, this section is for you.
 
 ## License and acknowledging the project
 
-We would appreciate an acknowledgement in your publications or presentations. 
+We would appreciate an acknowledgement in your publications or presentations. An
+example acknowledgement statement could be:
+
+> This project uses the CyTo toolbox developed by Dr. Jian Wei Tay of the BioFrontiers Advanced Light
+> Microscopy Core and the Cameron Lab at the University of Colorado Boulder.
+
+We also ask that you send us an email at biof-imaging@colorado.edu so we can
+keep track of usage stats. This helps us in reporting and securing funding for
+the facility.

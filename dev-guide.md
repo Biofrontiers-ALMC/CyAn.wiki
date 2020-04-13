@@ -33,12 +33,12 @@ request](https://docs.gitlab.com/ee/user/project/merge_requests/getting_started.
    using the Gitlab interface on the project page.
 3. Clone the new repository to your local computer
    ```git
-   git clone <Copy clone>
+   git clone <SSH Key>
    ```
 4. Checkout the development branch
 
    ```git
-   git checkout dev
+   git checkout development
    ```
 5. Switch to a new working branch. You can name it whatever you like.
 
