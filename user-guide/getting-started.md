@@ -147,4 +147,5 @@ CyTracker.<function name>``. For example, to get more information about the
 
 ## Next steps
 
-Browse the [user documentation](/user-guide/contents) to learn what else the toolbox can do.
+* Follow an [example of tracking cells and data analysis](user-guide/example)
+* Browse the [user documentation](/user-guide/contents) to learn what else the toolbox can do.
