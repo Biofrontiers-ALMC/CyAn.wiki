@@ -1,7 +1,7 @@
 # User Guide for the CyAn Toolbox
 
-* [Getting started](getting-started)
-* [Installation](getting-started#installation)
-* [CyTracker settings](cytracker-settings)
-* [Built-in cell segmentation algorithms](cell-segmentation-algorithms)
+* [Getting started](user-guide/getting-started)
+* [Installation](user-guide/getting-started#installation)
+* [CyTracker settings](user-guide/cytracker-settings)
+* [Built-in cell segmentation algorithms](user-guide/cell-segmentation-algorithms)
 
