@@ -1,34 +1,31 @@
-## Maintainer's guide
+# Maintainer's guide
 
-This section is for maintainer's of the project.
+This document is for maintainer's of the project. It covers some policies, as
+well as procedures for packaging the toolbox and creating a release to share the
+files.
 
-### Branch organization
+[[_TOC_]]
 
-We use the [Gitlab flow](https://docs.gitlab.com/ee/topics/gitlab_flow.html)
-model to organize the repository. In short, all development occurs on the main
-`dev` branch and new feature branches are merged by maintainters into `dev`.
-Once enough changes have accumulated, we will create a new release that merges
-`dev` into the `master` branch.
+## Policies
 
 ### Semantic versioning
-
 Version numbers are created using the [semantic versioning](https://semver.org/)
-specification. Version numbers are `MAJOR.MINOR.PATCH`. 
-
-* `MAJOR` versions are incompatible with previous major versions.
+specification. Version numbers indicate `MAJOR.MINOR.PATCH`. 
+* `MAJOR` versions are *incompatible* with previous major versions.
 * `MINOR` versions are backwards compatible with previous versions.
 * `PATCH` versions are for backwards compatible bug fixes.
 
+Most changes will be minor or patches.
+
 ### Deprecation policy
 
-As the code grows, functions and properties will become deprecated to keep the
+As the code grows, functions and properties will need to be deprecated to keep the
 codebase tidy. When deprecating functions and properties, we will keep
-compatibility for a major version.
+compatibility for one major version.
 
 Example workflow for deprecating a function/property:
-
 * Function is deprecated in version 1.5.0 but is made backwards compatible
-* Warnings are issued in all following versions 1.x.x
+* Warnings are issued in all following versions 1.6.x and higher
 * Functionality and warnings are removed in the next major version release 2.0.0
 
 ### Toolbox directory structure
@@ -39,81 +36,52 @@ The main toolbox files are in `/tbx/bfimage`. Any supporting documentation (incl
 
 The `/local` folder is used to hold data that will not be synced to the repository (i.e. ND2 files for testing).
 
-### Building the toolbox
-
-1. Load `build/CyTrack.prj` in MATLAB's Toolbox Packager tool.
-2. Check that the toolbox folder is set to `tbx/`. Check that the folder icon
-   appears next to the selected directory name. If not, remove the directory
-   (`-` icon), then re-add.
-3. Check that the **`tbx/` directory and all subfolders** are on the MATLAB path
-4. Under Requirements, make sure all external files are **unchecked**.
-5. Under 'Install Actions', make sure that the following folders are present in the 'MATLAB Path' frame:
-
-        <Toolbox Folder>
-        <Toolbox Folder>/cybox
-
-    If these folders are missing, check that the `/tbx` folder and its subfolders are added to the path, then click on 'Reset to the current MATLAB path'.
-
-6. Click on the 'Package' button on the toolbar.
-
-7. To test the package, remove the `/tbx` folder and all its subfolders from the
-   MATLAB path. Then re-run the tests as described below.
-
-### Tests
-
-To ensure compatibility, there are a number of tests that are included in the folder.
-
-To run these tests, use
-
-    runtests('testing')
-  
-This project also uses [tags](https://www.mathworks.com/help/matlab/matlab_prog/tag-unit-tests.html) to group tests into different categories. For more details, consult the Developer's Guide of the Wiki.
-
-> Please note: If you are intending to contribute code to the project, all tests have to be passed before the merge request can be approved.
-
+## Maintenance
 
 ### Creating a release
 
-Release procedures:
+When `master` is updated, you should also create a new version of the toolbox.
 
-1. Check that all tests are running
-2. Check that all new methods and properties are properly documented
-3. Check that the wiki is up to date
-4. Merge the `dev` branch with `master`
+**Release procedure:**
+
+1. Check that all new methods and properties are properly documented
+2. Check that the wiki is up to date
+3. Merge the `dev` branch with `master`
 
   ```git
   git checkout master
   git merge dev
   ```
-5. Resolve any conflicts
-6. Update the Toolbox Project file (*.prj) in the `build` folder:
+4. Resolve any conflicts
+5. Update the Toolbox Project file (*.prj) in the `build` folder:
    1. The toolbox folder should be set to `tbx/`.
    2. Increment the version number.
    3. Check that MATLAB path only contains entries starting with `<Toolbox
       Folder>`. This avoids unexpected external files to be included.
    4. Check that there are no external files or Java JAR files included.
    5. Update the Platform and Release Compatibility fields as necessary.
-   6. Package the toolbox and check that the code runs as expected.
-7. Add all files and commit to master
+   6. Package the toolbox (see next section)
+   7. Check that the code runs as expected.
+6. Add all files and commit to master
 
    ```git
    git add -A
    git commit -m "Updated build to v1.x.x"
    ```
 
-8. Create a new tag
+7. Create a new tag
 
    ```git
    git tag -a "v1.x.x" -m "Date of release"
    ```
   
-9. Push both the repository and the tag
+8. Push both the repository and the tag
 
    ```git
    git push origin master
    git push --tags
    ```
-10. Create a [Release](https://docs.gitlab.com/ee/user/project/releases/) on
+9. Create a [Release](https://docs.gitlab.com/ee/user/project/releases/) on
     Gitlab:
     1. Go to **Repository** > **Tags** and select **Edit Release Notes** (pencil
        This is not optional, it is how Gitlab creates releases.
@@ -127,3 +95,32 @@ Release procedures:
     3. Upload the packaged toolbox (*.mltbx).
     4. Save changes. The new release should now appear under **Project
        Overview** > **Releases**.
+
+### Building the toolbox
+
+1. Load `build/CyTrack.prj` in MATLAB's Toolbox Packager tool.
+
+2. Check that the toolbox folder is set to `tbx/`. Check that the folder icon
+   appears next to the selected directory name. If not, remove the directory
+   (`-` icon), then re-add.
+
+3. Check that the **`tbx/` directory and all subfolders** are on the MATLAB path
+
+4. Under Requirements, make sure all external files are **unchecked**. 
+
+   This is important as MATLAB will try to include all external dependencies
+   such as the Bioformats Toolbox. If you do this, it will tie the toolbox to
+   the version of the dependencies installed on your computer and might cause
+   conflicts down the line.   
+
+5. Under 'Install Actions', make sure that the following folders are present in the 'MATLAB Path' frame:
+
+        <Toolbox Folder>
+        <Toolbox Folder>/cyan-cyanobacteria-toolbox
+
+    If these folders are missing, check that the `/tbx` folder and its subfolders are added to the path, then click on 'Reset to the current MATLAB path'.
+
+6. Click on the 'Package' button on the toolbar.
+
+7. To test the package, remove the `/tbx` folder and all its subfolders from the
+   MATLAB path. Then re-run the tests as described below.
