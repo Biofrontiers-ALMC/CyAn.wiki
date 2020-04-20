@@ -54,7 +54,7 @@ If you are interested in contributing to the toolbox, this section is for you.
 We would appreciate an acknowledgement in your publications or presentations. An
 example acknowledgement statement could be:
 
-> This project uses the CyTo toolbox developed by Dr. Jian Wei Tay of the BioFrontiers Advanced Light
+> This project uses the CyAn toolbox developed by the BioFrontiers Advanced Light
 > Microscopy Core and the Cameron Lab at the University of Colorado Boulder.
 
 We also ask that you send us an email at biof-imaging@colorado.edu so we can
