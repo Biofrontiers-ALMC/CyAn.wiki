@@ -32,57 +32,78 @@ We use a simple branch organization based of [Gitlab
 Flow](https://docs.gitlab.com/ee/topics/gitlab_flow.html). The repository only
 contains two branches:
 * `master` - Stable code that is packaged into a MATLAB toolbox
-* `dev` - Latest code but some functionality might be broken
+* `dev` - Latest code. You should always start with this branch.
 
 ### Workflow
+
+We use a branching strategy to handle code merges. In short, to contribute code,
+you should be writing your code in a new feature branch. The branch can be
+pushed to the public repository. When your code is ready, create a merge request
+for review by a Maintainer.
+
+Here are more detailed steps:
 
 1. Clone the repository to your computer
    ```git
    git clone git@biof-git.colorado.edu:cameron-lab/cyanobacteria-toolbox.git
    cd cyanobacteria-toolbox
    ```
+
 2. Checkout the development branch
    ```git
    git checkout dev
    ```
-3. Create a new local feature branch. You should name the branch with a
-   title that describes the new changes or fixes you are trying to make
 
+3. Create a new local feature branch. Please name the branch with the new
+   changes or fixes you are trying to make.
     ```git
     git checkout -b my-new-feature
     ```
-4. Write your code
-5. Test, test, test.
-6. Once everything is working, add the files and commit to your local
-   repository.
-   ```git
-   git add -A
-   git commit -m 'Fixed an incorrectly named variable in function()'
-   ```
-   Please help us understand what you have changed by writing a descriptive
-   title. 
-   
-   If your changes are more extensive, please add a detailed message by
-   running a full commit instead.
-   ```git
-   git add -A
-   git commit
-   ```
-7. Merge your local branch with `dev`
+
+4. Write your code, committing and pushing as necessary. It is a good idea to
+   check and merge changes from the `dev` branch frequently.
    ```git
    git checkout dev
    git pull
-   git merge my-new-feature
+   git checkout my-new-feature
+   git merge dev
    ```
-8. Resolve any conflicts
-9. If you are not a maintainer of the project, you will need to create a new
-    merge request. Please review [this
-    page](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-    for more information.
 
-    If you are a maintainer, you should then merge the `dev` branch with
-    `master`. Please see the [Maintainer's Guide](maintainers-guide) for details
-    including items to check, packaging the toolbox, and creating a release.
+5. When your code is ready to be merged, check that your branch is up-to-date
+   with the main repository, then make a final commit.
+   ```git
+   git checkout dev
+   git pull
+   git checkout my-new-feature
+   git merge dev
+   git add -A
+   git commit
+   ```
+
+6. Push your branch to the repository
+   ```git
+   git push
+   ```
+
+7. [Create a merge
+   request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html):
+   1. Go to the [project
+      page](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox)
+   2. Select **Repository** > **Branches**, then click on your branch name
+   3. Click on the **Create merge request** button ([see here])(https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html#create-merge-request-button)
+
+   Fill in the title and description. Please help us understand what you have
+   changed by writing a descriptive title, as well as bullet points explaining
+   the changes. A good example would be:
+   ```
+   Title: Added capability to measure line centroids
+
+   * New: Method getLineData() in CyTracker. This method will measure the 
+     center position of a line 
+   * Improved: Position coordinates are now in microns rather than pixels
+   ```
+
+8.  Submit the request and wait for a Maintainer to approve your code!
 
 ## Documenting new features
 
