@@ -27,6 +27,18 @@ This document will get you up and running with the CyAn toolbox.
    3. Open the toolbox by double-clicking the file in the **Current Folder**
       panel
 
+4. During the installation, you should also be prompted to install the following MATLAB
+   products (if not already installed):
+   1. Curve Fitting Toolbox
+   2. Image Processing Toolbox
+   3. Parallel Computing Toolbox
+
+   For more instructions on how to install these Add-Ons, please consult 
+   MATLAB's [documentation](https://www.mathworks.com/help/matlab/matlab_env/get-add-ons.html).
+   Please note that you will need an appropriate licence to access these Toolboxes.
+
+   1. The Image Processing Toolbox
+
 ### Checking if toolboxes are installed
 
 To check if the toolboxes were installed correctly, open the Add-On Manager: In the

@@ -90,7 +90,7 @@ Here are more detailed steps:
    1. Go to the [project
       page](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox)
    2. Select **Repository** > **Branches**, then click on your branch name
-   3. Click on the **Create merge request** button ([see here])(https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html#create-merge-request-button)
+   3. Click on the **Create merge request** button ([see here](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html#create-merge-request-button))
 
    Fill in the title and description. Please help us understand what you have
    changed by writing a descriptive title, as well as bullet points explaining
