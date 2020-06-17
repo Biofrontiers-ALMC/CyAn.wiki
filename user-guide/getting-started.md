@@ -37,8 +37,6 @@ This document will get you up and running with the CyAn toolbox.
    MATLAB's [documentation](https://www.mathworks.com/help/matlab/matlab_env/get-add-ons.html).
    Please note that you will need an appropriate licence to access these Toolboxes.
 
-   1. The Image Processing Toolbox
-
 ### Checking if toolboxes are installed
 
 To check if the toolboxes were installed correctly, open the Add-On Manager: In the
