@@ -29,13 +29,13 @@ starting template for writing your own data analysis functions.
 ## Documentation 
 
 + [Getting started](getting-started) - *Installation and basic usage*
-+ [Contents](contents) - *Complete list of user documentation*
-+ [Index](index) - *List of all classes, methods, and properties*
++ [User guide](user-guide/contents) - *List of user documentation*
++ [Code reference](code-reference/contents) - *List of classes and data structure*
 
 ## Bug reports and Feature requests
 
 If you encounter any issues or have ideas for new features, please post on the [Issues
-Board](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox/issues)
+Board](https://github.com/Biofrontiers-ALMC/CyAn/issues)
 or send an email to biof-imaging@colorado.edu.
 
 For bug reports, please provide enough details to reproduce the error, including
@@ -51,8 +51,8 @@ If you are interested in contributing to the toolbox, this section is for you.
 
 ## License and acknowledging the project
 
-We would appreciate an acknowledgement in your publications or presentations. An
-example acknowledgement statement could be:
+We would appreciate an acknowledgment in your publications or presentations. An
+example acknowledgment statement could be:
 
 > This project uses the CyAn toolbox developed by the BioFrontiers Advanced Light
 > Microscopy Core and the Cameron Lab at the University of Colorado Boulder.
