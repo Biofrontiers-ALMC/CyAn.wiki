@@ -4,8 +4,6 @@ This document is for maintainer's of the project. It covers some policies, as
 well as procedures for packaging the toolbox and creating a release to share the
 files.
 
-[[_TOC_]]
-
 ## Policies
 
 ### Semantic versioning

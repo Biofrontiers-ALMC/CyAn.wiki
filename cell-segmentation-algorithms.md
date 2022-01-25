@@ -1,8 +1,6 @@
 Cell segmentation algorithms
 ====
 
-[[_TOC_]]
-
 ## Brightfield image segmentation
 
 This mode was developed to segment brightfield images captured at 2 um BELOW the focal plane (cells apear surrounded by a light halo).
@@ -163,4 +161,4 @@ The capsule algorithm is:
 
 [1]: http://www.sciencedirect.com/science/article/pii/S0022103113000668
 
-[Back to user documentation](contents)
+[Back to user documentation](user-guide-contents)

@@ -2,8 +2,6 @@
 
 This document will get you up and running with the CyAn toolbox.
 
-[[_TOC_]]
-
 ## Installation
 
 1. Download the latest version of the toolbox from the [Releases

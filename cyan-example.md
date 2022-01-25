@@ -4,7 +4,7 @@ This document will walk you through a full example of using the CyAn toolbox.
 
 ## Prerequisites
 
-* CyAn toolbox [installed](user-guide/getting-started#installation)
+* CyAn toolbox [installed](getting-started#installation)
 * Download example time-lapse image
 
 ## Step-by-step guide
@@ -36,7 +36,7 @@ Start processing
 process(CT);
 ```
 
-A dialog box will popup allowing you to select an image file. Navigate to
+A dialog box will pop up allowing you to select an image file. Navigate to
 where you saved the example image file and double-click it to select.
 
 A second dialog will then open allowing you to select the output directory. Choose a new directory so we can see what files are generated.

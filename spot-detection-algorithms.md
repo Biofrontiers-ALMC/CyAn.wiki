@@ -1,8 +1,6 @@
 # Spot detection algorithms
 
-[[_TOC_]]
-
-**Note:** For both algorithm, the spot image is converted into ``double``.
+**Note:** For both algorithms, the spot image is converted into ``double`` format.
 
 ## Local maxima
 
