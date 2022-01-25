@@ -23,14 +23,14 @@ The CyTo toolbox defines two main classes:
 * `DataAnalyzer` - Analyze resulting data
 
 The `DataAnalyzer` class is a subclass of `TrackArray` from the [Linear
-Assignment Tracking toolbox](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/wikis/home) and can be used as a
+Assignment Tracking toolbox](https://github.com/Biofrontiers-ALMC/cell-tracking-toolbox/wiki/TrackArray) and can be used as a
 starting template for writing your own data analysis functions.
 
 ## Documentation 
 
-+ [Getting started](user-guide/getting-started) - *Installation and basic usage*
-+ [Contents](user-guide/contents) - *Complete list of user documentation*
-+ [Index](user-guide/index) - *List of all classes, methods, and properties*
++ [Getting started](getting-started) - *Installation and basic usage*
++ [Contents](contents) - *Complete list of user documentation*
++ [Index](index) - *List of all classes, methods, and properties*
 
 ## Bug reports and Feature requests
 
