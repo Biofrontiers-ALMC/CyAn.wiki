@@ -29,8 +29,8 @@ starting template for writing your own data analysis functions.
 ## Documentation 
 
 + [Getting started](getting-started) - *Installation and basic usage*
-+ [User guide](user-guide/contents) - *List of user documentation*
-+ [Code reference](code-reference/contents) - *List of classes and data structure*
++ [User guide](user-guide-contents) - *List of user documentation*
++ [Code reference](code-ref-contents) - *List of classes and data structure*
 
 ## Bug reports and Feature requests
 
