@@ -6,7 +6,6 @@ This document will get you up and running with the CyAn toolbox.
 
 1. Download the latest version of the toolbox from the [Releases
    page](https://biof-git.colorado.edu/cameron-lab/cyanobacteria-toolbox/-/releases)
-      - latest version
 
 2. Download the following dependencies:
     * [Linear Assignment Tracking
@@ -16,8 +15,7 @@ This document will get you up and running with the CyAn toolbox.
       Toolbox](https://biof-git.colorado.edu/biofrontiers-imaging/bioformats-image-toolbox):
       *Version 1.1.0 or later*
 
-3. Install the toolboxes by opening the toolbox files (.mltbx) and selecting
-   **Install**. 
+3. Double-click on the toolbox file (.mltbx) and open it with MATLAB, then click **Install**. 
 
    If MATLAB does not start automatically:
    1. Launch MATLAB
@@ -33,7 +31,7 @@ This document will get you up and running with the CyAn toolbox.
 
    For more instructions on how to install these Add-Ons, please consult 
    MATLAB's [documentation](https://www.mathworks.com/help/matlab/matlab_env/get-add-ons.html).
-   Please note that you will need an appropriate licence to access these Toolboxes.
+   Please note that you will need an appropriate license to access these Toolboxes.
 
 ### Checking if toolboxes are installed
 
@@ -65,9 +63,8 @@ This toolbox defines two main classes:
 
 This is the general workflow:
 ```mermaid
-graph LR
-
-  Movie -- Cytracker --> TrackArray -- DataAnalyzer --> Data!
+   graph LR;
+      Movie -- Cytracker --> TrackArray -- DataAnalyzer --> Data!;
 ```
 
 ## Processing movies
@@ -155,5 +152,5 @@ CyTracker.<function name>``. For example, to get more information about the
 
 ## Next steps
 
-* Follow an [example of tracking cells and data analysis](user-guide/example)
-* Browse the [user documentation](/user-guide/contents) to learn what else the toolbox can do.
+* Follow an [example of tracking cells and data analysis](cyan-example)
+* Browse the [user documentation](user-guide-contents) to learn what else the toolbox can do.
